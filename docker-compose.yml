@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:15
+    container_name: db-container
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppass
+      POSTGRES_DB: appdb
+
+  app:
+    build: .
+    container_name: flask-container
+    ports:
+      - "5001:5000"  # 호스트 5001 -> 컨테이너 5000 (포트 충돌 피함)
+    depends_on:
+      - db
+    command: gunicorn -b 0.0.0.0:5000 run:app  # 오타 수정 + 중복 삭제

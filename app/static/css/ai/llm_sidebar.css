@@ -1,0 +1,107 @@
+/* =========================================================
+ File: static/css/ai/llm_sidebar.css
+========================================================= */
+/* ============================================================
+ LLM Sidebar Layout
+============================================================ */
+
+.llm-sidebar {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 420px;
+    height: 100vh;
+    background: #F5F7F6; /* 네가 쓰는 메인 파스텔 */
+    box-shadow: -6px 0 24px rgba(0,0,0,0.2);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+}
+
+.llm-sidebar.open {
+    right: 0;
+}
+
+/* ============================================================
+ Header
+============================================================ */
+
+.llm-sidebar-header {
+    height: 64px;
+    background: #3F4F54;
+    color: #F5F7F6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-weight: 700;
+}
+
+.llm-close-btn {
+    background: none;
+    border: none;
+    color: #F5F7F6;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* ============================================================
+ Chat Area
+============================================================ */
+
+.llm-chat-area {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+/* ============================================================
+ Cards
+============================================================ */
+
+.llm-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.llm-card-system {
+    background: #E6ECEB;
+    font-weight: 600;
+}
+
+/* ============================================================
+ Input Area
+============================================================ */
+
+.llm-input-area {
+    padding: 12px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    background: #ffffff;
+}
+
+.llm-input-area textarea {
+    width: 100%;
+    resize: none;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+}
+
+.llm-submit-btn {
+    margin-top: 8px;
+    width: 100%;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+

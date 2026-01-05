@@ -1,0 +1,22 @@
+/* ============================================================
+   File: ai_ner.css
+   Description: NER 전용 스타일
+============================================================ */
+
+.ner-result-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ner-tag {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}

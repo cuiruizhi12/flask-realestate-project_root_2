@@ -1,0 +1,111 @@
+{# ============================================================
+ File: templates/generative_ai/translation.html
+ Description:
+ - 생성형 AI 번역 페이지
+ - 한 / 영 / 중 번역 지원
+ - 생성형 AI 공통 UI 최종 통일 버전
+============================================================ #}
+
+{% extends "layouts/base.html" %}
+{% block title %}번역 | 생성형 AI{% endblock %}
+
+{#
+ page_css 제거
+ - ai_base.css, ai_layout.css는 base.html에서 전역 로드
+#}
+
+{% block content %}
+<section class="ai-page">
+
+    <!-- ===============================
+         중앙 컨테이너
+    ================================ -->
+    <div class="ai-container">
+        <div class="ai-box">
+
+            <!-- ===============================
+                 헤더 영역
+            ================================ -->
+            <div class="ai-header text-center mb-4">
+                <h1 class="ai-title">AI 번역</h1>
+                <p class="ai-subtitle">
+                    입력 언어와 출력 언어를 선택해 번역할 수 있습니다.
+                </p>
+            </div>
+
+            <!-- ===============================
+                 번역 입력 폼
+            ================================ -->
+            <form method="post" class="ai-form">
+
+                <!-- 언어 선택 (가로 정렬) -->
+                <div class="ai-translate-lang-row">
+
+                    <!-- 입력 언어 -->
+                    <div class="ai-translate-lang-item">
+                        <label class="ai-label">입력 언어</label>
+                        <select name="source_lang" class="ai-select">
+                            <option value="ko" {% if source_lang == "ko" %}selected{% endif %}>
+                                한국어
+                            </option>
+                            <option value="en" {% if source_lang == "en" %}selected{% endif %}>
+                                영어
+                            </option>
+                            <option value="zh" {% if source_lang == "zh" %}selected{% endif %}>
+                                중국어
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- 출력 언어 -->
+                    <div class="ai-translate-lang-item">
+                        <label class="ai-label">출력 언어</label>
+                        <select name="target_lang" class="ai-select">
+                            <option value="ko" {% if target_lang == "ko" %}selected{% endif %}>
+                                한국어
+                            </option>
+                            <option value="en" {% if target_lang == "en" %}selected{% endif %}>
+                                영어
+                            </option>
+                            <option value="zh" {% if target_lang == "zh" %}selected{% endif %}>
+                                중국어
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- 번역할 문장 -->
+                <label class="ai-label mt-3">번역할 문장</label>
+                <textarea
+                    name="prompt"
+                    class="ai-textarea"
+                    rows="5"
+                    placeholder="번역할 문장을 입력하세요"
+                >{{ prompt }}</textarea>
+
+                <!-- 실행 버튼 -->
+                <button
+                    type="submit"
+                    class="ai-primary-btn w-100 mt-3"
+                >
+                    번역하기
+                </button>
+
+            </form>
+
+            <!-- ===============================
+                 결과 영역
+            ================================ -->
+            {% if result %}
+            <div class="ai-result-box mt-4">
+                <h3 class="ai-result-title">번역 결과</h3>
+                <pre class="ai-result-text">{{ result }}</pre>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}

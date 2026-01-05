@@ -1,0 +1,127 @@
+/* ============================================================
+ File: static/css/ai/ai_base.css
+ Description:
+ - 생성형 AI 페이지 공통 기본 스타일
+ - 색상, 폰트, 입력 UI 기본 모양 담당
+============================================================ */
+
+/* ===============================
+   AI 페이지 기본 설정
+================================ */
+.ai-page {
+    color: #1f2d3d; /* 네비바 톤과 통일 */
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+}
+
+/* ===============================
+   제목 / 부제목
+================================ */
+.ai-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f2d3d;
+    margin-bottom: 8px;
+}
+
+.ai-subtitle {
+    font-size: 16px;
+    color: #5f6b73;
+}
+
+/* ===============================
+   라벨
+================================ */
+.ai-label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 600;
+    color: #1f2d3d;
+}
+
+/* ===============================
+   입력창
+================================ */
+.ai-textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #d6dadd;
+    outline: none;
+    font-size: 15px;
+    color: #1f2d3d;
+    resize: vertical;
+    min-height: 140px;
+    background-color: #ffffff;
+}
+
+/* ===============================
+   SELECT 박스
+================================ */
+.ai-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d6dadd;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #1f2d3d;
+}
+
+/* ============================================================
+   🔥 번역 페이지 전용 - 언어 선택 가로 정렬
+============================================================ */
+
+/* 언어 선택 전체 줄 */
+.ai-translate-lang-row {
+    display: flex;               /* 핵심 */
+    gap: 20px;                   /* 입력/출력 언어 간격 */
+    margin-bottom: 8px;
+}
+
+/* 각 언어 블록 */
+.ai-translate-lang-item {
+    flex: 1;                     /* 반반 차지 */
+}
+
+/* ============================================================
+   버튼
+============================================================ */
+.ai-primary-btn {
+    background-color: #3f4f54;   /* 네비바 색상 */
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ai-primary-btn:hover {
+    background-color: #324046;
+}
+
+/* ============================================================
+   결과 박스
+============================================================ */
+.ai-result-box {
+    margin-top: 30px;
+    padding: 24px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.ai-result-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1f2d3d;
+}
+
+.ai-result-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1f2d3d;
+    white-space: pre-wrap;
+}

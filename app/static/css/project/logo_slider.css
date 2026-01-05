@@ -1,0 +1,77 @@
+/* ============================================================
+   File: static/css/project/logo_slider.css
+   Description:
+   - 외부 기관 로고 무한 슬라이드
+   - 기본 상태에서도 컬러 유지
+   - hover 시 강조
+   - hover 시 슬라이드 일시정지
+============================================================ */
+
+/* 전체 영역 (배경 흰색) */
+.logo-bar {
+    width: 100%;
+    padding: 30px 0;
+    overflow: hidden;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* 슬라이더 마스크 */
+.logo-slider {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* 실제 이동 트랙 */
+.logo-track {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: max-content;
+    animation: logoScroll 40s linear infinite;
+}
+
+/* ✅ 마우스 올리면 전체 슬라이드 멈춤 */
+.logo-slider:hover .logo-track {
+    animation-play-state: paused;
+}
+
+/* 개별 로고 카드 */
+.logo-track a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 80px;
+    background: #ffffff;
+    border-radius: 12px;
+    flex-shrink: 0;
+
+    /* ✅ 기본 상태에서도 컬러 */
+    filter: none;
+    opacity: 1;
+
+    transition: all 0.3s ease;
+}
+
+/* hover 시 강조 */
+.logo-track a:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 로고 이미지 */
+.logo-track img.logo {
+    max-width: 140px;
+    max-height: 50px;
+    object-fit: contain;
+}
+
+/* 무한 슬라이드 애니메이션 */
+@keyframes logoScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}

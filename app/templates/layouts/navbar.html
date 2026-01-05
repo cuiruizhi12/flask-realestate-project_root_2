@@ -1,0 +1,111 @@
+{# ============================================================
+   File: app/templates/layouts/navbar.html
+   Description:
+   - Bootstrap5 Navbar
+   - AI 주거 상담: 버튼만 제공 (사이드바 토글)
+   - 전월세 예측 링크 → 하드코딩으로 변경 (500 에러 방지)
+============================================================ #}
+
+<nav class="navbar navbar-expand-lg site-navbar border-bottom py-2">
+  <div class="container-fluid px-4">
+
+    <!-- ======================================================
+         로고
+    ======================================================= -->
+    <a class="navbar-brand" href="{{ url_for('main.index') }}">
+      <img
+        src="{{ url_for('static', filename='image/logo2.png') }}"
+        style="height:40px;"
+        alt="청년주거솔루션 로고"
+      >
+    </a>
+
+    <!-- ======================================================
+         모바일 햄버거 버튼
+    ======================================================= -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#topNav"
+      aria-controls="topNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- ======================================================
+         메뉴 전체
+    ======================================================= -->
+    <div class="collapse navbar-collapse" id="topNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <!-- 🔥 AI 주거 상담 버튼 (기존 사이드바 토글 그대로 사용) -->
+        <li class="nav-item ms-3">
+          <button
+            type="button"
+            class="nav-ai-btn"
+            onclick="toggleLLMSidebar()"
+          >
+            AI 주거 상담
+          </button>
+        </li>
+
+        <!-- 프로젝트 -->
+        <li class="nav-item dropdown ms-3">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            data-bs-toggle="dropdown"
+          >
+            프로젝트
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" href="/predict/map">
+                전월세 예측
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                href="{{ url_for('project_support.support_search') }}"
+              >
+                정부지원 정책
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- 생성형 AI -->
+        <li class="nav-item dropdown ms-3">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            data-bs-toggle="dropdown"
+          >
+            생성형 AI
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{{ url_for('text.text_page') }}">텍스트 생성</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('translate.translate_page') }}">번역</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('sentiment.sentiment_page') }}">감정 분석</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('ner.ner_page') }}">개체명 분석</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('qa.qa_page') }}">Q&A</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('keyword_writer.keyword_writer_page') }}">키워드로 글 작성</a></li>
+          </ul>
+        </li>
+
+        <!-- 로그인 / 회원가입 -->
+        <li class="nav-item ms-3">
+          <a class="nav-link" href="{{ url_for('login.login') }}">로그인</a>
+        </li>
+        <li class="nav-item ms-3">
+          <a class="nav-link" href="{{ url_for('login.signup') }}">회원가입</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

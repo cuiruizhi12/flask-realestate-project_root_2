@@ -1,0 +1,59 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ data.title }} | 정책 상세{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/project/pro_support_detail.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="support-detail">
+
+    <!-- 상단 돌아가기 -->
+    <div class="detail-header">
+        <a href="{{ return_url }}" class="btn-back">← 목록으로</a>
+    </div>
+
+    <!-- 제목 영역 -->
+    <div class="detail-title">
+        <h1>{{ data.title }}</h1>
+        <p class="subtitle">{{ data.subtitle }}</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 요약 영역 -->
+    <div class="summary-box">
+        <h2>지원 조건 요약</h2>
+
+        <div class="summary-row">
+            <span class="label">소득 기준</span>
+            <span class="value">{{ data.summary[0].value }}</span>
+        </div>
+
+        <div class="summary-row">
+            <span class="label">자산 기준</span>
+            <span class="value">{{ data.summary[1].value }}</span>
+        </div>
+
+        <div class="summary-row">
+            <span class="label">연령 기준</span>
+            <span class="value">{{ data.summary[2].value }}</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 공식 홈페이지 버튼 -->
+    {% if data.homepage_url %}
+    <div class="detail-action">
+        <a href="{{ data.homepage_url }}"
+           target="_blank"
+           class="btn-outline">
+            공식 홈페이지 바로가기
+        </a>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

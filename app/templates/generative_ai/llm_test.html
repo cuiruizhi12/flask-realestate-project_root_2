@@ -1,0 +1,47 @@
+{# ============================================================
+ File: templates/generative_ai/llm_test.html
+ Description:
+ - LLM 호출 테스트 페이지
+============================================================ #}
+
+{% extends "layouts/base.html" %}
+{% block title %}LLM 테스트 | 생성형 AI{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai/ai_layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai/ai_base.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="ai-page">
+    <div class="ai-container">
+        <div class="ai-box">
+
+            <div class="text-center mb-4">
+                <h1 class="ai-title">LLM Test</h1>
+                <p class="ai-subtitle">RunPod 연결 전 테스트 페이지입니다.</p>
+            </div>
+
+            <form method="post">
+                <label class="ai-label">프롬프트 입력</label>
+                <textarea
+                    name="prompt"
+                    class="ai-textarea"
+                    placeholder="프롬프트를 입력하세요"
+                >{{ prompt }}</textarea>
+
+                <button class="btn btn-primary w-100 mt-3">
+                    전송
+                </button>
+            </form>
+
+            {% if result %}
+            <div class="ai-result-box mt-4">
+                <pre>{{ result }}</pre>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+{% endblock %}

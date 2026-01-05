@@ -1,0 +1,105 @@
+/* =========================================================
+ File: app/static/css/project/support_detail.css
+ Description:
+ - 정책 상세 페이지 전용 스타일
+ - 배경은 전역 그라데이션 유지
+ - 버튼은 색 없는 아웃라인 스타일
+========================================================= */
+
+.support-detail {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 20px 120px;
+}
+
+/* 상단 */
+.detail-header {
+    margin-bottom: 30px;
+}
+
+.btn-back {
+    text-decoration: none;
+    font-size: 14px;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.btn-back:hover {
+    background: #f3f4f6;
+}
+
+/* 제목 */
+.detail-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.detail-title h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.detail-title .subtitle {
+    color: #4b5563;
+    font-size: 1rem;
+}
+
+/* 구분선 */
+.divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.12);
+    margin: 40px 0;
+}
+
+/* 요약 박스 */
+.summary-box {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.summary-box h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.summary-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.summary-row .label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.summary-row .value {
+    color: #111827;
+    line-height: 1.6;
+}
+
+/* 하단 버튼 */
+.detail-action {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #374151;
+}
+
+.btn-outline:hover {
+    background: rgba(0,0,0,0.04);
+}

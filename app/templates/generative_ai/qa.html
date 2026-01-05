@@ -1,0 +1,82 @@
+{# ============================================================
+ File: templates/generative_ai/qa.html
+ Description:
+ - 질의응답(QA) 페이지
+ - 생성형 AI 공통 UI 최종 통일 버전
+ - 지문 + 질문 입력 → AI 답변 출력
+============================================================ #}
+
+{% extends "layouts/base.html" %}
+{% block title %}질의응답 | 생성형 AI{% endblock %}
+
+{# ❌ page_css 제거
+   - ai_base.css / ai_layout.css 는 base.html에서 전역 로드
+#}
+
+{% block content %}
+<section class="ai-page">
+
+    <!-- ===============================
+         중앙 컨테이너
+    ================================ -->
+    <div class="ai-container">
+        <div class="ai-box">
+
+            <!-- ===============================
+                 헤더 영역
+            ================================ -->
+            <div class="ai-header text-center mb-4">
+                <h1 class="ai-title">AI 질의응답</h1>
+                <p class="ai-subtitle">
+                    지문과 질문을 입력하면 AI가 답변을 제공합니다.
+                </p>
+            </div>
+
+            <!-- ===============================
+                 입력 폼
+            ================================ -->
+            <form method="post" class="ai-form">
+
+                <!-- 지문 입력 -->
+                <label class="ai-label">지문</label>
+                <textarea
+                    name="context"
+                    class="ai-textarea"
+                    rows="4"
+                    placeholder="지문을 입력하세요"
+                >{{ context }}</textarea>
+
+                <!-- 질문 입력 -->
+                <label class="ai-label mt-3">질문</label>
+                <textarea
+                    name="question"
+                    class="ai-textarea"
+                    rows="3"
+                    placeholder="질문을 입력하세요"
+                >{{ question }}</textarea>
+
+                <!-- 실행 버튼 -->
+                <button
+                    type="submit"
+                    class="ai-primary-btn w-100 mt-3"
+                >
+                    답변 생성
+                </button>
+
+            </form>
+
+            <!-- ===============================
+                 결과 영역
+            ================================ -->
+            {% if answer %}
+            <div class="ai-result-box mt-4">
+                <h3 class="ai-result-title">AI 답변</h3>
+                <pre class="ai-result-text">{{ answer }}</pre>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}

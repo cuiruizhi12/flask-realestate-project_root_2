@@ -1,0 +1,225 @@
+{# ============================================================
+ File: app/templates/project/main/main.html
+ Description:
+ - 메인 페이지 (최종 안정판)
+ - 모든 url_for('predict.predict_map') → /predict/map 하드코딩
+ - <img> 태그 닫힘 오류 수정
+============================================================ #}
+
+{% extends "layouts/base.html" %}
+
+{% block title %}메인 | 청년 주거 솔루션{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/project/pro_main.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/project/pro_card.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/project/logo_slider.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================================
+   HERO
+========================================================== -->
+<section class="hero-wrapper">
+    <div id="heroCarousel"
+         class="carousel slide"
+         data-bs-ride="carousel"
+         data-bs-interval="3500">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <div class="hero-slide"
+                     style="background-image:url('{{ url_for('static', filename='image/picture1.jpeg') }}');">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>청년들의 안정적인 주거 선택을 돕다</h1>
+                        <p>경제·인프라·상권 정보를 기반으로 AI가 제안합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide"
+                     style="background-image:url('{{ url_for('static', filename='image/picture2.jpg') }}');">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>전월세 시장 정보, 한눈에</h1>
+                        <p>실거래 분석 + 예측 서비스</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide"
+                     style="background-image:url('{{ url_for('static', filename='image/picture3.jpg') }}');">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>더 똑똑한 주거 선택</h1>
+                        <p>AI Agent 기반 의사결정</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<!-- ==========================================================
+   FEATURE
+========================================================== -->
+<section class="feature-section">
+
+    <!-- 전월세 예측 카드 - 하드코딩 + <img> 태그 정상 닫힘 -->
+    <a href="/predict/map" class="feature-card">
+        <img src="{{ url_for('static', filename='image/housepic.jpg') }}"
+             alt="전월세 예측">
+        <div class="feature-overlay"></div>
+        <div class="feature-content">
+            <h3>전월세 예측</h3>
+            <span class="feature-btn">바로가기</span>
+        </div>
+    </a>
+
+    <!-- 정부지원 정책 카드 -->
+    <a href="{{ url_for('project_support.support_search') }}"
+       class="feature-card">
+        <img src="{{ url_for('static', filename='image/govpic.jpg') }}"
+             alt="정부지원 정책">
+        <div class="feature-overlay"></div>
+        <div class="feature-content">
+            <h3>정부지원 정책</h3>
+            <span class="feature-btn">바로가기</span>
+        </div>
+    </a>
+
+</section>
+
+<!-- =========================================================
+ 생성형 AI 주거 도우미 카드 (개선 버전)
+========================================================= -->
+<section class="ai-helper-section">
+  <div class="ai-helper-card">
+
+    <!-- 타이틀 -->
+    <h2 class="ai-helper-title">
+      🤖 생성형 AI 주거 도우미
+    </h2>
+
+    <!-- 설명 -->
+    <p class="ai-helper-desc">
+      자연어 질문 하나로<br>
+      <strong>전·월세 예측 · 정책 · 데이터 분석</strong>을 확인하세요.
+    </p>
+
+    <!-- 메인 CTA -->
+    <button
+      class="ai-main-btn"
+      onclick="toggleLLMSidebar()"
+    >
+      AI에게 주거 상담받기
+    </button>
+
+    <!-- 구분선 -->
+    <div class="ai-divider"></div>
+
+    <!-- ======================================================
+ 생성형 AI 보조 기능 (총 6개)
+====================================================== -->
+    <div class="ai-sub-actions">
+
+        <a href="{{ url_for('text.text_page') }}"
+           class="ai-sub-btn">
+            텍스트 생성
+        </a>
+
+        <a href="{{ url_for('translate.translate_page') }}"
+           class="ai-sub-btn">
+            번역
+        </a>
+
+        <a href="{{ url_for('sentiment.sentiment_page') }}"
+           class="ai-sub-btn">
+            감정 분석
+        </a>
+
+        <a href="{{ url_for('ner.ner_page') }}"
+           class="ai-sub-btn">
+            개체명 분석
+        </a>
+
+        <a href="{{ url_for('qa.qa_page') }}"
+           class="ai-sub-btn">
+            Q&amp;A
+        </a>
+
+        <a href="{{ url_for('keyword_writer.keyword_writer_page') }}"
+           class="ai-sub-btn">
+            키워드로 글 작성
+        </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================================
+   미리보기 (전월세 / 정책 유지)
+========================================================== -->
+<section class="preview-section"></section>
+<section class="preview-section"></section>
+
+<!-- ==========================================================
+   외부기관 로고 슬라이더
+========================================================== -->
+<section class="logo-bar">
+    <div class="logo-slider">
+        <div class="logo-track">
+
+            {% set logos = [
+              ('logo_gov24.png','https://www.gov.kr/'),
+              ('logo_juso.png','https://www.juso.go.kr/'),
+              ('logo_iros.png','https://www.iros.go.kr/'),
+              ('logo_lh.png','https://www.lh.or.kr/'),
+              ('logo_sh.png','https://www.sh.co.kr/')
+            ] %}
+
+            {% for logo, url in logos %}
+            <a href="{{ url }}" target="_blank">
+                <img src="{{ url_for('static', filename='image/' ~ logo) }}"
+                     class="logo"
+                     alt="외부기관 로고">
+            </a>
+            {% endfor %}
+
+            {% for logo, url in logos %}
+            <a href="{{ url }}" target="_blank">
+                <img src="{{ url_for('static', filename='image/' ~ logo) }}"
+                     class="logo"
+                     alt="외부기관 로고">
+            </a>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

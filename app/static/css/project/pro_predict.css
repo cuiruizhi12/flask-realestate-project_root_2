@@ -1,0 +1,259 @@
+/* static/css/predict.css - 이미지 ID: 3과 100% 동일 */
+
+.page-wrapper {
+    display: flex;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+    background: #f5f7f6;
+}
+
+.map-panel {
+    flex: 1;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.list-panel {
+    width: 420px;
+    background: #ffffff;
+    border-left: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.list-header-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.list-header-sub {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.list-toolbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.toolbar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filter-chip {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 20px;
+    background: #f5f7fa;
+    border: 1px solid #d0d7e2;
+}
+
+.filter-chip.active {
+    background: #e8f3ff;
+    border-color: #3182f6;
+    color: #1b64da;
+    font-weight: 600;
+}
+
+.list-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.property-card {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.property-card:hover {
+    background: #fafafa;
+}
+
+.property-card.active {
+    background: #e8f3ff;
+    box-shadow: inset 4px 0 0 #1b64da;
+}
+
+.property-title-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.property-title {
+    font-size: 16px;
+    font-weight: 600;
+    max-width: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge-chip {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    border: 1px solid #ddd;
+}
+
+.badge-chip.type { border-color: #ff8a3d; color: #ff6b00; }
+.badge-chip.lease { border-color: #3182f6; color: #1b64da; }
+
+.property-price {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.property-meta {
+    font-size: 13px;
+    color: #666;
+}
+
+.property-meta span + span::before {
+    content: "•";
+    margin: 0 6px;
+    color: #ccc;
+}
+
+.property-address {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* 필터 토글 버튼 */
+.filter-toggle-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 3000;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.filter-toggle-btn:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+/* 필터 패널 */
+.filter-container {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2500;
+    width: 260px;
+    transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+}
+
+.filter-container.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.filter-panel {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.filter-item label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* 예측 팝업 */
+.property-detail-panel {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 330px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    padding: 14px;
+    z-index: 9999;
+}
+
+.detail-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #666;
+}
+
+.detail-year-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.detail-year-label {
+    font-size: 13px;
+    color: #555;
+}
+
+.chart-block {
+    margin-bottom: 16px;
+}
+
+.chart-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.chart-wrapper {
+    height: 140px;
+}
+
+.chart-score {
+    font-size: 12px;
+    color: #777;
+    text-align: right;
+    margin-top: 4px;
+}
+
+/* 반응형 */
+@media (max-width: 992px) {
+    .page-wrapper { flex-direction: column; }
+    .map-panel { height: 50vh; }
+    .list-panel { width: 100%; height: 50vh; }
+    .filter-container { width: calc(100% - 30px); }
+}

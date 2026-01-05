@@ -1,0 +1,244 @@
+/* ============================================================
+ File: static/css/project/pro_card.css
+ Description:
+ - 공통 카드 (전월세 / 정책 미리보기)
+ - 생성형 AI 텍스트 카드
+ - FEATURE 카드 hover
+ - ❗ 정책 미리보기 카드 유지
+============================================================ */
+
+
+/* ============================================================
+   공통 섹션 레이아웃 (전월세 / 정책)
+============================================================ */
+.section-box {
+    background: transparent !important;
+    padding: 0 !important;
+    margin-top: 20px !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 26px;
+    font-weight: 800;
+    margin-left: 18px;
+    color: #3056A0;
+}
+
+.section-box {
+    margin-top: 60px !important;
+}
+
+.more-btn {
+    font-size: 15px;
+    font-weight: 600;
+    color: #3056A0;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.more-btn:hover {
+    background: rgba(48,86,160,0.15);
+}
+
+
+/* ============================================================
+   공통 카드 (전월세 / 정책 미리보기 핵심)
+============================================================ */
+.common-card {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 18px;
+    padding: 22px;
+    height: 400px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+
+    transition: 0.25s ease;
+}
+
+.common-card:hover {
+    background: rgba(255,255,255,0.65);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.common-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 15px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.common-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+    max-height: 300px;
+}
+
+.common-body::after {
+    display: none;
+}
+
+.info-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.info-line {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #444;
+}
+
+.common-btn {
+    background: #3056A0;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.common-btn:hover {
+    background: #163C81;
+}
+
+
+/* ============================================================
+   Swiper 카드 사이즈
+============================================================ */
+.swiper-slide {
+    width: 480px !important;
+    height: auto !important;
+}
+
+
+/* ============================================================
+   생성형 AI 텍스트 카드 (메인 전용)
+============================================================ */
+.ai-section {
+    width: 100%;
+    margin: 80px auto 60px;
+    text-align: center;
+}
+
+.ai-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+.ai-mini-card {
+    padding: 22px;
+    border-radius: 16px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+    text-decoration: none;
+    color: #111827;
+
+    transition: 0.25s ease;
+}
+
+.ai-mini-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.18);
+}
+
+.ai-mini-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.ai-mini-card p {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+
+/* ============================================================
+   FEATURE 카드 Hover (전월세 / 정책 상단 카드)
+============================================================ */
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: grayscale(100%) brightness(0.9);
+}
+
+.feature-overlay {
+    background: rgba(0, 0, 0, 0.45);
+    transition: background 0.35s ease;
+}
+
+.feature-content {
+    transition: transform 0.35s ease;
+}
+
+.feature-btn {
+    transition: background 0.3s ease, color 0.3s ease, border 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+
+.feature-card:hover img {
+    transform: scale(1.08);
+    filter: grayscale(0%) brightness(1);
+}
+
+.feature-card:hover .feature-overlay {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.feature-card:hover .feature-content {
+    transform: translateY(-6px);
+}
+
+.feature-card:hover .feature-btn {
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+

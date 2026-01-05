@@ -1,0 +1,71 @@
+{# ============================================================
+ File: templates/generative_ai/trend.html
+ Description:
+ - 트렌드 분석 페이지
+ - 생성형 AI 공통 UI 최종 통일 버전
+============================================================ #}
+
+{% extends "layouts/base.html" %}
+{% block title %}트렌드 분석 | 생성형 AI{% endblock %}
+
+{# ❌ page_css 제거
+   - ai_base.css / ai_layout.css 는 base.html 전역 로드
+#}
+
+{% block content %}
+<section class="ai-page">
+
+    <!-- ===============================
+         중앙 컨테이너
+    ================================ -->
+    <div class="ai-container">
+        <div class="ai-box">
+
+            <!-- ===============================
+                 헤더 영역
+            ================================ -->
+            <div class="ai-header text-center mb-4">
+                <h1 class="ai-title">트렌드 분석</h1>
+                <p class="ai-subtitle">
+                    입력한 문장에서 핵심 트렌드를 요약합니다.
+                </p>
+            </div>
+
+            <!-- ===============================
+                 입력 폼
+            ================================ -->
+            <form method="post" class="ai-form">
+
+                <label class="ai-label">분석할 문장</label>
+                <textarea
+                    name="prompt"
+                    class="ai-textarea"
+                    rows="5"
+                    placeholder="트렌드를 분석할 문장을 입력하세요"
+                >{{ prompt }}</textarea>
+
+                <!-- 실행 버튼 -->
+                <button
+                    type="submit"
+                    class="ai-primary-btn w-100 mt-3"
+                >
+                    분석하기
+                </button>
+
+            </form>
+
+            <!-- ===============================
+                 결과 영역
+            ================================ -->
+            {% if result %}
+            <div class="ai-result-box mt-4">
+                <h3 class="ai-result-title">분석 결과</h3>
+                <pre class="ai-result-text">{{ result }}</pre>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,114 @@
+/* ================================
+   Predict Map Layout FIX
+================================ */
+
+.page-wrapper {
+    display: flex;
+    height: 100%;
+    min-height: 800px; /* 🔥 핵심 */
+    background: #f5f7f6;
+}
+
+/* 지도 영역 */
+.map-panel {
+    flex: 1;
+    position: relative;
+    min-height: 800px; /* 🔥 핵심 */
+}
+
+/* 카카오 지도 */
+#map {
+    position: absolute;
+    inset: 0;           /* top/right/bottom/left = 0 */
+    width: 100%;
+    height: 100%;
+}
+
+/* ================================
+   필터
+================================ */
+
+.filter-container {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 3000;
+    width: 260px;
+}
+
+.filter-panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.filter-item label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* ================================
+   리스트
+================================ */
+
+.list-panel {
+    width: 320px;
+    min-width: 300px;
+    background: #ffffff;
+    border-left: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header {
+    padding: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+}
+
+.list-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* 카드 */
+.property-card {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.property-card:hover {
+    background: #f5f7fa;
+}
+
+/* ================================
+   예측 그래프
+================================ */
+
+.graph-panel {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 360px;
+    height: 220px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    padding: 10px;
+    z-index: 3500;
+    display: none;
+}
+
+.close-graph {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}

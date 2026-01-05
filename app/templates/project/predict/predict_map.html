@@ -1,0 +1,72 @@
+{% extends "layouts/base.html" %}
+{% block title %}전월세 예측 지도{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/project/predict_map.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+
+    <!-- 지도 -->
+    <div class="map-panel">
+        <div id="map"></div>
+
+        <!-- 필터 (CSS 구조와 일치) -->
+        <div class="filter-container">
+            <div class="filter-panel">
+                <div class="filter-item">
+                    <label>지역</label>
+                    <select id="guSelect">
+                        <option value="">전체</option>
+                        <option value="eunpyeong">은평구</option>
+                        <option value="guro">구로구</option>
+                    </select>
+                </div>
+
+                <div class="filter-item">
+                    <label>유형</label>
+                    <select id="houseType">
+                        <option value="">전체</option>
+                        <option value="빌라">빌라</option>
+                        <option value="아파트">아파트</option>
+                        <option value="오피스텔">오피스텔</option>
+                    </select>
+                </div>
+
+                <div class="filter-item">
+                    <label>전월세</label>
+                    <select id="rentType">
+                        <option value="">전체</option>
+                        <option value="jeonse">전세</option>
+                        <option value="wolse">월세</option>
+                    </select>
+                </div>
+
+                <button id="searchBtn">검색</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 리스트 -->
+    <aside class="list-panel">
+        <div class="list-header">
+            검색 결과 <span id="result-count">0</span>건
+        </div>
+        <div id="property-list" class="list-body"></div>
+    </aside>
+
+    <!-- 그래프 -->
+    <div class="graph-panel" id="graph-panel">
+        <button class="close-graph">×</button>
+        <canvas id="predictionChart"></canvas>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=1fde25c875a950c6021e15962de33bce&libraries=clusterer"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/predict_map.js') }}"></script>
+{% endblock %}

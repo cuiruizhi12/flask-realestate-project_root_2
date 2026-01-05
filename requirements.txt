@@ -1,0 +1,49 @@
+# =========================
+# Flask / Web Core
+# =========================
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.7
+Flask-WTF==1.2.1
+WTForms==3.1.2
+SQLAlchemy==2.0.35
+python-dotenv==1.0.1
+jinja2==3.1.2
+gunicorn==22.0.0
+
+# =========================
+# Data / ML (Scikit-learn)
+# =========================
+numpy==1.26.4
+pandas==2.2.3
+openpyxl==3.1.5
+xlsxwriter==3.1.9
+scikit-learn==1.5.2
+joblib==1.4.2
+lightgbm==4.3.0
+xgboost==1.7.6
+
+# =========================
+# GPU / LLM (RunPod Optimized)
+# =========================
+# RunPod의 CUDA 12.1 환경과 가장 호환이 잘 되는 버전들입니다.
+torch==2.1.2
+torchvision==0.16.2
+torchaudio==2.1.2
+transformers==4.40.0
+peft==0.10.0
+accelerate==0.29.0
+bitsandbytes==0.43.1
+sentencepiece==0.1.99
+protobuf==3.20.3
+huggingface_hub==0.26.2
+tokenizers==0.19.1
+
+# =========================
+# Utils / Crawling
+# =========================
+requests==2.32.3
+beautifulsoup4==4.12.3
+tqdm==4.66.1
+pytrends
+psycopg2-binary

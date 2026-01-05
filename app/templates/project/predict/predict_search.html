@@ -1,0 +1,142 @@
+{% extends "layouts/base.html" %}
+{% block title %}전월세 예측 지도{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <!-- 지도 패널 -->
+    <div class="map-panel">
+        <!-- 필터 토글 버튼 -->
+        <button id="filterToggleBtn" class="filter-toggle-btn">☰</button>
+
+        <!-- 필터 컨테이너 -->
+        <div id="filterContainer" class="filter-container">
+            <div class="filter-panel">
+                <div class="filter-grid">
+                    <div class="filter-item">
+                        <label>지역</label>
+                        <select id="filterGu" class="form-select form-select-sm">
+                            <option value="eunpyeong" {% if init_filter.gu == "eunpyeong" %}selected{% endif %}>은평구</option>
+                            <option value="guro" {% if init_filter.gu == "guro" %}selected{% endif %}>구로구</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>주택유형</label>
+                        <select id="filterHouseType" class="form-select form-select-sm">
+                            <option value="빌라" {% if init_filter.house_type == "빌라" %}selected{% endif %}>빌라</option>
+                            <option value="오피스텔" {% if init_filter.house_type == "오피스텔" %}selected{% endif %}>오피스텔</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>거래유형</label>
+                        <select id="filterTradeType" class="form-select form-select-sm">
+                            <option value="전세" {% if init_filter.lease_type == "전세" %}selected{% endif %}>전세</option>
+                            <option value="월세" {% if init_filter.lease_type == "월세" %}selected{% endif %}>월세</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>면적</label>
+                        <select id="filterArea" class="form-select form-select-sm">
+                            <option value="0-9" {% if init_filter.area == "0-9" %}selected{% endif %}>10평 미만</option>
+                            <option value="10-19" {% if init_filter.area == "10-19" %}selected{% endif %}>10평대</option>
+                            <option value="20-29" {% if init_filter.area == "20-29" %}selected{% endif %}>20평대</option>
+                            <option value="30-999" {% if init_filter.area == "30-999" %}selected{% endif %}>30평 이상</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>층수</label>
+                        <select id="filterFloor" class="form-select form-select-sm">
+                            <option value="all" {% if init_filter.floor == "all" %}selected{% endif %}>전체</option>
+                            <option value="basement" {% if init_filter.floor == "basement" %}selected{% endif %}>지하</option>
+                            <option value="low" {% if init_filter.floor == "low" %}selected{% endif %}>저층(1~4)</option>
+                            <option value="mid" {% if init_filter.floor == "mid" %}selected{% endif %}>중층(5~10)</option>
+                            <option value="high" {% if init_filter.floor == "high" %}selected{% endif %}>고층(11~)</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="applyFilter" class="btn btn-primary w-100 btn-sm mt-3">검색하기</button>
+            </div>
+        </div>
+
+        <!-- 지도 -->
+        <div id="map"></div>
+
+        <!-- 예측 상세 팝업 -->
+        <div id="detailPanel" class="property-detail-panel" style="display:none;">
+            <button id="detailCloseBtn" class="detail-close-btn">×</button>
+            <div id="detailTitle" class="fw-bold fs-5 mb-2"></div>
+            <div id="detailRecentInfo" class="text-muted small mb-1"></div>
+            <div id="detailRecentPrice" class="text-primary fw-bold fs-4 mb-3"></div>
+
+            <div class="mb-3">
+                <label class="form-label small">예상 연도</label>
+                <select id="detailYearSelect" class="form-select form-select-sm">
+                    <option value="2025">2025년</option>
+                    <option value="2026" selected>2026년</option>
+                    <option value="2027">2027년</option>
+                    <option value="2028">2028년</option>
+                    <option value="2029">2029년</option>
+                    <option value="2030">2030년</option>
+                </select>
+            </div>
+
+            <div class="chart-block">
+                <h6 class="chart-title">보증금 예측</h6>
+                <div class="chart-wrapper"><canvas id="depositChart"></canvas></div>
+            </div>
+
+            <div class="chart-block" id="monthlyChartBlock" style="display:none;">
+                <h6 class="chart-title">월세 예측</h6>
+                <div class="chart-wrapper"><canvas id="monthlyChart"></canvas></div>
+            </div>
+
+            <div class="text-end small text-muted mt-2">실시간 AI 예측</div>
+        </div>
+    </div>
+
+    <!-- 리스트 패널 -->
+    <aside class="list-panel">
+        <div class="list-header">
+            <div class="list-header-title">
+                {% if init_filter.gu == "eunpyeong" %}
+                    은평구
+                {% elif init_filter.gu == "guro" %}
+                    구로구
+                {% else %}
+                    {{ init_filter.gu }}
+                {% endif %}
+                {{ init_filter.lease_type }} 매물
+            </div>
+            <div class="list-header-sub">총 <strong id="listCount">{{ items|length }}</strong>개</div>
+        </div>
+        <div class="toolbar">
+            <div class="filter-chips">
+                <span class="chip active">{{ init_filter.house_type }}</span>
+                <span class="chip active">
+                    {% if init_filter.area == "10-19" %}10평대
+                    {% elif init_filter.area == "20-29" %}20평대
+                    {% elif init_filter.area == "0-9" %}10평 미만
+                    {% else %}30평 이상{% endif %}
+                </span>
+                <span class="chip active">
+                    {% if init_filter.floor == "low" %}저층
+                    {% elif init_filter.floor == "mid" %}중층
+                    {% elif init_filter.floor == "high" %}고층
+                    {% elif init_filter.floor == "basement" %}지하
+                    {% else %}전체{% endif %}
+                </span>
+            </div>
+        </div>
+        <div class="list-body" id="listBody">
+            <div class="p-5 text-center text-muted">데이터를 불러오는 중입니다...</div>
+        </div>
+    </aside>
+</div>
+
+<!-- 서버에서 넘겨준 데이터 -->
+<script>
+    const ALL_PROPERTIES = {{ items|tojson }};
+</script>
+
+<!-- JS 로드 -->
+<script src="{{ url_for('static', filename='js/predict_map.js') }}"></script>
+{% endblock %}

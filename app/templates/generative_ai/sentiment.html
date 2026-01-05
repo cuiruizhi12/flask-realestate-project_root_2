@@ -1,0 +1,85 @@
+{# ============================================================
+ File: templates/generative_ai/sentiment.html
+ Description:
+ - 감정 분석 페이지
+ - 생성형 AI 공통 UI 최종 통일 버전
+============================================================ #}
+
+{% extends "layouts/base.html" %}
+{% block title %}감정 분석 | 생성형 AI{% endblock %}
+
+{# ❌ page_css 제거
+   - ai_base.css / ai_layout.css 는 base.html에서 전역 로드
+#}
+
+{% block content %}
+<section class="ai-page">
+
+    <!-- ===============================
+         중앙 컨테이너
+    ================================ -->
+    <div class="ai-container">
+        <div class="ai-box">
+
+            <!-- ===============================
+                 헤더 영역
+            ================================ -->
+            <div class="ai-header text-center mb-4">
+                <h1 class="ai-title">감정 분석</h1>
+                <p class="ai-subtitle">
+                    문장에 담긴 감정을 AI가 분석합니다.
+                </p>
+            </div>
+
+            <!-- ===============================
+                 입력 폼
+            ================================ -->
+            <form method="post" class="ai-form">
+
+                <label class="ai-label">분석할 문장</label>
+                <textarea
+                    name="prompt"
+                    class="ai-textarea"
+                    rows="5"
+                    placeholder="감정을 분석할 문장을 입력하세요"
+                >{{ prompt }}</textarea>
+
+                <!-- 실행 버튼 -->
+                <button
+                    type="submit"
+                    class="ai-primary-btn w-100 mt-3"
+                >
+                    분석하기
+                </button>
+
+            </form>
+
+            <!-- ===============================
+                 결과 영역
+            ================================ -->
+            {% if result %}
+            <div class="ai-result-box mt-4">
+                <h3 class="ai-result-title">분석 결과</h3>
+
+                <p class="ai-result-item">
+                    <strong>감정 분류:</strong>
+                    {{ result.label }}
+                </p>
+
+                <p class="ai-result-item">
+                    <strong>신뢰도 점수:</strong>
+                    {{ result.score }}
+                </p>
+
+                <p class="ai-result-desc mt-3">
+                    ※ 신뢰도 점수는 AI가 해당 감정이라고 판단한 확신의 정도입니다.<br>
+                    1에 가까울수록 판단 신뢰도가 높습니다.
+                </p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+/* 결론 영역 */
+.llm-conclusion {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed #e5e7eb;
+    text-align: center;
+}
+
+.llm-conclusion-text {
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #111827;
+}
+
+
+/* ============================================================
+ Mobile 최소 대응 (LLM UI)
+ 적용 범위: 768px 이하
+============================================================ */
+
+@media (max-width: 768px) {
+
+    /* 전체 컨테이너 여백 축소 */
+    .llm-container {
+        margin: 30px auto;
+        padding: 0 14px;
+    }
+
+    /* 헤더 */
+    .llm-header h1 {
+        font-size: 22px;
+    }
+
+    .llm-subtitle {
+        font-size: 14px;
+    }
+
+    /* 입력 카드 */
+    .llm-input-card {
+        padding: 18px;
+    }
+
+    .llm-input-card textarea {
+        height: 80px;
+        font-size: 14px;
+    }
+
+    /* 버튼 전체 폭 */
+    .llm-btn,
+    .llm-btn-primary {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* 결과 카드 */
+    .llm-result-card {
+        padding: 20px;
+    }
+
+    .llm-result-card h3 {
+        font-size: 18px;
+    }
+
+    /* 섹션 간격 */
+    .llm-section {
+        margin-bottom: 14px;
+    }
+
+    .llm-section p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* 결론 영역 */
+    .llm-conclusion {
+        text-align: center;
+    }
+
+    .llm-conclusion-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}

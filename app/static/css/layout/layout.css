@@ -1,0 +1,163 @@
+/* ============================================================
+ File: app/static/css/layout/layout.css
+ Description:
+ - 전역 색상 / 배경
+ - 지도 + 매물 리스트 레이아웃
+ - LLM 사이드바 밀림 대응
+ - 🔥 매물 리스트 클릭 불가 문제 해결 포함
+============================================================ */
+
+/* ---------- 전역 색상 변수 ---------- */
+:root {
+    --bg-main: #F5F7F6;
+    --bg-sub: #E6ECEB;
+    --bg-card: #F9FAFB;
+    --bg-ai: #FFFFFF;
+
+    --text-main: #2E2E2E;
+    --text-sub: #6B7280;
+
+    --primary: #385FAB;
+}
+
+/* ---------- 전역 배경 ---------- */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        180deg,
+        var(--bg-main) 0%,
+        var(--bg-sub) 60%,
+        var(--bg-main) 100%
+    );
+    color: var(--text-main);
+}
+
+/* ---------- 페이지 래퍼 (사이드바 밀림) ---------- */
+#page-wrapper {
+    transition: margin-right 0.3s ease;
+}
+
+#page-wrapper.llm-pushed {
+    margin-right: 420px;
+}
+
+main {
+    background: transparent;
+}
+
+/* ============================================================
+   지도 + 리스트 레이아웃
+============================================================ */
+
+.map-layout {
+    display: flex;
+    height: calc(100vh - 120px);
+    margin: 0;
+}
+
+/* ===============================
+   지도 영역 (🔥 z-index 낮춤)
+================================ */
+.map-area {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    z-index: 1;              /* 🔥 리스트보다 아래 */
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===============================
+   매물 리스트 사이드바 (🔥 핵심)
+================================ */
+.map-sidebar {
+    width: 360px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+    z-index: 10;             /* 🔥 지도 위 */
+    pointer-events: auto;    /* 🔥 클릭 허용 */
+}
+
+.map-sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+/* ===============================
+   매물 리스트
+================================ */
+#item-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+
+    position: relative;
+    z-index: 11;             /* 🔥 사이드바보다도 위 */
+    pointer-events: auto;    /* 🔥 클릭 허용 */
+}
+
+/* 리스트 아이템 (카드 / li / div 전부 대응) */
+#item-list > *,
+#item-list .item,
+#item-list .item-card {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* 스크롤바 */
+#item-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#item-list::-webkit-scrollbar-thumb {
+    background: #bfcfcf;
+    border-radius: 4px;
+}
+
+/* =========================================================
+   지도 페이지 레이아웃 고정
+========================================================= */
+
+#map-wrapper {
+    display: flex;
+    height: calc(100vh - 80px); /* 네비바 높이 감안 */
+}
+
+/* 필터 패널 */
+#filter-panel {
+    width: 220px;
+    padding: 16px;
+    background: #1f2933;
+    color: #fff;
+
+    position: relative;
+    z-index: 12;             /* 🔥 최상단 */
+}
+
+/* =========================================================
+   🔥 안전장치 (투명 레이어 클릭 방지)
+========================================================= */
+
+/* 혹시 모를 지도 오버레이 */
+.map-overlay,
+.map-cover {
+    pointer-events: none !important;
+}

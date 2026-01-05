@@ -1,0 +1,150 @@
+{# =========================================================
+ File: app/templates/project/support/support_search.html
+ Description:
+ - 정부지원 정책 목록 페이지
+ - business_type / target_type 필터 추가
+ - 청년 / 신혼부부 정책 Swiper 슬라이드
+========================================================= #}
+
+{% extends "layouts/base.html" %}
+{% block title %}정부지원 정책 조회{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/project/pro_support.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+{% endblock %}
+
+{% block content %}
+
+<!-- ===============================
+ Hero 영역
+================================ -->
+<section class="hero-wrapper">
+    <div class="hero-content">
+        <h1>정부지원 정책 조회</h1>
+        <p>청년·신혼부부 지원 정책을 한눈에 확인하세요.</p>
+    </div>
+</section>
+
+<!-- ===============================
+ 필터 영역
+================================ -->
+<section class="support-filter">
+    <form method="get" action="{{ url_for('project_support.support_search') }}"
+          class="filter-form">
+
+        <!-- 정책 유형 -->
+        <div class="filter-group">
+            <strong>정책 유형</strong>
+
+            <label>
+                <input type="checkbox" name="business_type" value="주택공급"
+                       {% if '주택공급' in selected_business %}checked{% endif %}>
+                주택공급
+            </label>
+
+            <label>
+                <input type="checkbox" name="business_type" value="금융지원"
+                       {% if '금융지원' in selected_business %}checked{% endif %}>
+                금융지원
+            </label>
+
+            <label>
+                <input type="checkbox" name="business_type" value="기타"
+                       {% if '기타' in selected_business %}checked{% endif %}>
+                기타
+            </label>
+        </div>
+
+        <!-- 대상 -->
+        <div class="filter-group">
+            <strong>대상</strong>
+
+            <label>
+                <input type="checkbox" name="target_type" value="청년"
+                       {% if '청년' in selected_target %}checked{% endif %}>
+                청년
+            </label>
+
+            <label>
+                <input type="checkbox" name="target_type" value="신혼부부"
+                       {% if '신혼부부' in selected_target %}checked{% endif %}>
+                신혼부부
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-sm">
+            필터 적용
+        </button>
+    </form>
+</section>
+
+<!-- ===============================
+ 본문 영역
+================================ -->
+<section class="support-content">
+
+    <!-- 청년 정책 -->
+    <h4 class="fw-bold mb-4">청년 지원 정책</h4>
+
+    {% if youth_items %}
+    <div class="swiper sp-swiper-youth">
+        <div class="swiper-wrapper">
+            {% for item in youth_items %}
+            <div class="swiper-slide">
+                <div class="sp-card">
+                    <h5>{{ item.title }}</h5>
+                    <p>{{ item.subtitle }}</p>
+
+                    <a href="{{ url_for('project_support.detail_view', pid=item.id) }}"
+                       class="btn btn-outline-primary btn-sm">
+                        자세히 보기
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+    {% else %}
+        <p class="text-muted">조건에 맞는 청년 정책이 없습니다.</p>
+    {% endif %}
+
+    <!-- 신혼부부 정책 -->
+    <h4 class="fw-bold mt-5 mb-4">신혼부부 지원 정책</h4>
+
+    {% if newlywed_items %}
+    <div class="swiper sp-swiper-newlywed">
+        <div class="swiper-wrapper">
+            {% for item in newlywed_items %}
+            <div class="swiper-slide">
+                <div class="sp-card">
+                    <h5>{{ item.title }}</h5>
+                    <p>{{ item.subtitle }}</p>
+
+                    <a href="{{ url_for('project_support.detail_view', pid=item.id) }}"
+                       class="btn btn-outline-primary btn-sm">
+                        자세히 보기
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+    {% else %}
+        <p class="text-muted">조건에 맞는 신혼부부 정책이 없습니다.</p>
+    {% endif %}
+
+</section>
+
+{% endblock %}
+
+{% block page_js %}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/support.js') }}"></script>
+{% endblock %}

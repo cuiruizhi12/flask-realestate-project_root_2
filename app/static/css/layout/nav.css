@@ -1,0 +1,44 @@
+/* ============================================================
+ File: app/static/css/layout/nav.css
+============================================================ */
+
+.navbar {
+    height: 70px !important;
+    padding: 0 2rem !important;
+    background: #3F4F54 !important; /* 파스텔 다크 슬레이트 */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+
+    /* 🔥 수정: 상단 고정 및 레이어 우선순위 확보 */
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 2000 !important; /* 필터보다 무조건 위에 오도록 */
+}
+
+/* 로고 및 링크 설정 (기존 유지) */
+.navbar-brand img {
+    height: 48px !important;
+    filter: brightness(1.15);
+}
+
+.navbar .nav-link {
+    color: #F5F7F6 !important;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* 🔥 추가: 모바일 환경에서 메뉴 배경색 강제 지정 */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #3F4F54 !important;
+        padding: 1rem;
+        border-radius: 0 0 10px 10px;
+        margin-top: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+}

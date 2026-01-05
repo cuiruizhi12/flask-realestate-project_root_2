@@ -1,0 +1,82 @@
+{# ============================================================
+   File: templates/layouts/footer.html
+   Description:
+   - 하단 푸터 영역
+   - 메뉴 바로가기 드롭다운
+   - 전월세 예측 링크 → 하드코딩으로 변경 (500 에러 방지)
+============================================================ #}
+
+<footer class="footer-section">
+  <div class="container px-4">
+    <div class="footer-flex">
+
+      <!-- ======================================================
+           왼쪽 : 로고
+      ======================================================= -->
+      <div class="footer-left">
+        <img
+          src="{{ url_for('static', filename='image/logo2.png') }}"
+          alt="청년주거솔루션 로고"
+          style="height:60px;"
+        >
+      </div>
+
+      <!-- ======================================================
+           가운데 : 정보 텍스트
+      ======================================================= -->
+      <div class="footer-center">
+        <div class="footer-top">
+          청년주거 상담센터 02-987-6543 │ 데이터 문의 02-111-2222
+        </div>
+
+        <div class="footer-menu mt-2">
+          <a href="#">회사소개</a>
+          <a href="#">이용안내</a>
+          <a href="#">개인정보처리방침</a>
+        </div>
+
+        <div class="footer-bottom mt-2">
+          © 2025 YOUTH HOUSING SOLUTION. ALL RIGHTS RESERVED.
+        </div>
+      </div>
+
+      <!-- ======================================================
+           오른쪽 : 메뉴 바로가기
+      ======================================================= -->
+      <div class="dropdown footer-quick-menu">
+        <button
+          class="btn footer-dropdown-btn dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          메뉴 바로가기
+        </button>
+
+        <ul class="dropdown-menu">
+          <li>
+            <a class="dropdown-item" href="{{ url_for('main.index') }}">
+              메인페이지
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="/predict/map">
+              전월세 예측
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="{{ url_for('project_support.support_search') }}">
+              정부지원 정책
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="{{ url_for('text.text_page') }}">
+              생성형 AI
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</footer>

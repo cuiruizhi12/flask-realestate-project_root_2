@@ -1,0 +1,51 @@
+<!-- =========================================================
+ File: app/templates/generative_ai/llm_sidebar.html
+ Description:
+ - 전역 LLM 상담 사이드바
+ - ChatGPT 스타일 카드 누적 UI
+========================================================= -->
+
+<aside id="llmSidebar" class="llm-sidebar">
+
+    <!-- =========================
+     헤더
+    ========================== -->
+    <div class="llm-sidebar-header">
+        <span>🤖 AI 주거 상담</span>
+        <button class="llm-close-btn" onclick="toggleLLMSidebar()">✕</button>
+    </div>
+
+    <!-- =========================
+     대화 영역 (스크롤)
+    ========================== -->
+    <div id="llmChatArea" class="llm-chat-area">
+
+        <!-- 예시: 초기 안내 카드 -->
+        <div class="llm-card llm-card-system">
+            <p>
+                AI가 분석하는 전월세.<br>
+                질문하세요
+            </p>
+        </div>
+
+    </div>
+
+    <!-- =========================
+     입력 영역 (고정)
+    ========================== -->
+    <div class="llm-input-area">
+        <textarea
+            id="llmQuestionInput"
+            placeholder="예: 2027년 1분기 보증금 3억 전세 추천해줘"
+            rows="2"
+        ></textarea>
+
+        <button
+            class="llm-submit-btn"
+            onclick="submitLLMQuestion()"
+        >
+            AI에게 물어보기
+        </button>
+    </div>
+
+</aside>
